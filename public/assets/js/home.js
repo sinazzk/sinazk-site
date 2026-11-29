@@ -3,6 +3,14 @@
   'use strict';
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  try {
+    var solaCard = document.querySelector('.sola-card');
+    if (solaCard && localStorage.getItem('sola-visited') === 'yes') {
+      solaCard.classList.add('is-unlocked');
+      solaCard.querySelector('img').alt = 'Three recreated WhatsApp chats with Sola: a confidence quiz, voice-note feedback and a mock interview call';
+    }
+  } catch (err) { /* Keep the preview blurred if storage is unavailable. */ }
+
   /* ── Hero stage: mount the interactive blueprint stage, then fade out the still drawing ── */
   (function () {
     var wrap = document.querySelector('.hero-stage-wrap');
