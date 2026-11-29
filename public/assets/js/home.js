@@ -7,7 +7,7 @@
     var solaCard = document.querySelector('.sola-card');
     if (solaCard && localStorage.getItem('sola-visited') === 'yes') {
       solaCard.classList.add('is-unlocked');
-      solaCard.querySelector('img').alt = 'Three recreated WhatsApp chats with Sola: a confidence quiz, voice-note feedback and a mock interview call';
+      solaCard.querySelector('img').alt = 'Three recreated WhatsApp chats: a confidence quiz, voice-note feedback and a mock interview call';
     }
   } catch (err) { /* Keep the preview blurred if storage is unavailable. */ }
 
