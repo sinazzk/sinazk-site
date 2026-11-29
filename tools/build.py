@@ -57,7 +57,7 @@ CASES = {
         description='A location-based messaging app: pin a message to a place, and only your friend standing there can read it. Awarded a development grant.',
         project='SOK SOK', client='T-Lab, TUIC', role='Product design', year='2019',
         sheets=['Context', 'Problem', 'Solution'], next='superreach'),
-    'sola': dict(name='Sola', line='Conversation design for an AI WhatsApp career coach', thumb='/assets/img/home/sola-card-800.webp',
+    'sola': dict(name='AI career coach', line='Conversation design for an AI WhatsApp career coach', thumb='/assets/img/home/sola-card-800.webp',
         title='Sola case study · Sina Zibakerdar',
         description='Conversation design for Sola, an AI career coach on WhatsApp that helps young people land a first job. Bain & Company for The King’s Trust.',
         project='SOLA · GET HIRED', client='Bain &amp; Co', role='UX/UI · CxD', year='2025',
