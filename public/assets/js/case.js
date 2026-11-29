@@ -2,6 +2,10 @@
 (function () {
   'use strict';
 
+  if (window.location.pathname === '/work/sola/' || window.location.pathname === '/work/sola/index.html') {
+    try { localStorage.setItem('sola-visited', 'yes'); } catch (err) { /* Storage is optional. */ }
+  }
+
   /* ── Title block: shows which sheet (section) is in view ── */
   (function () {
     var tb = document.querySelector('.tblock');
