@@ -6,6 +6,13 @@
     try { localStorage.setItem('sola-visited', 'yes'); } catch (err) { /* Storage is optional. */ }
   }
 
+  try {
+    var protectedPreview = document.querySelector('.next-protected-image');
+    if (protectedPreview && localStorage.getItem('sola-visited') === 'yes') {
+      protectedPreview.classList.add('is-unlocked');
+    }
+  } catch (err) { /* Keep the preview blurred if storage is unavailable. */ }
+
   /* ── Title block: shows which sheet (section) is in view ── */
   (function () {
     var tb = document.querySelector('.tblock');

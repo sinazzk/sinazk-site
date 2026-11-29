@@ -79,7 +79,14 @@ figure img{cursor:zoom-in;transition:box-shadow .5s var(--ease-out)}
 .next-copy{display:flex;flex-direction:column;gap:10px}
 .next-copy .t-cap,.next-copy .t-pm{color:var(--color-text-inverse-secondary)}
 .next img{width:300px;max-width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:4px;transition:transform var(--dur-media) var(--ease-out)}
+.next-protected-image{position:relative;display:block;width:300px;max-width:100%;overflow:hidden}
+.next-protected-image img{display:block}
+.next-protected-image:not(.is-unlocked) img{filter:blur(18px);transform:scale(1.08)}
+.next-protected-lock{position:absolute;inset:0;display:grid;place-items:center;color:var(--color-text-inverse);pointer-events:none}
+.next-protected-lock svg{box-sizing:content-box;padding:16px;border-radius:50%;background:var(--color-bg-inverse)}
+.next-protected-image.is-unlocked .next-protected-lock{display:none}
 @media (hover:hover) and (pointer:fine){.next:hover img{transform:rotate(-2deg) scale(1.03)}}
+@media (hover:hover) and (pointer:fine){.next:hover .next-protected-image:not(.is-unlocked) img{transform:scale(1.08)}}
 @media (hover:hover) and (pointer:fine){.next:hover .arrow{transform:translateX(6px)}}
 
 /* Drawing title block: follows the section in view */

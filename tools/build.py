@@ -13,7 +13,7 @@ SRC = os.path.join(ROOT, 'src', 'pages')
 OUT = os.path.join(ROOT, 'public')
 SITE = 'https://sinazk.com'
 CV = '/cv'
-VERSION = '20261129e'  # bump to bust caches when CSS/JS change
+VERSION = '20261129f'  # bump to bust caches when CSS/JS change
 
 PAGES = [
     dict(src='index.html', out='index.html', path='/',
@@ -176,12 +176,15 @@ def tblock(c):
 def next_band(slug):
     """The dark band at the end of a case study linking to the next one."""
     n = CASES[slug]
+    image = '<img src="%s" width="800" height="450" alt="" loading="lazy" decoding="async">' % n['thumb']
+    if slug == 'sola':
+        image = '''<span class="next-protected-image">%s<span class="next-protected-lock" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span></span>''' % image
     return '''<a href="/work/%s/" class="next">
   <div class="wrap next-in">
     <div class="next-copy"><span class="t-cap">NEXT CASE STUDY</span><span class="t-h4">%s <span class="arrow" aria-hidden="true">→</span></span><span class="t-pm">%s</span></div>
-    <img src="%s" width="800" height="450" alt="" loading="lazy" decoding="async">
+    %s
   </div>
-</a>''' % (slug, n['name'], n['line'], n['thumb'])
+</a>''' % (slug, n['name'], n['line'], image)
 
 
 def build():
